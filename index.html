@@ -3,335 +3,483 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kiểm Tra Nhanh Toán 12</title>
+    <title>Thi Trắc Nghiệm Toán</title>
     <script>
         window.MathJax = {
             tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']], processEscapes: true },
-            options: { enableMenu: false }, chtml: { scale: 0.95 }
+            options: { enableMenu: false }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f4f8; margin: 0; padding: 15px; color: #333; line-height: 1.5; }
-        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        h1 { text-align: center; color: #1e3a8a; font-size: 22px; text-transform: uppercase; margin-bottom: 25px; }
-        .section-title { background: #1e40af; color: white; padding: 8px 15px; border-radius: 6px; font-weight: bold; margin-top: 25px; margin-bottom: 15px; font-size: 16px; }
-        .student-info { display: flex; gap: 15px; margin-bottom: 30px; padding: 15px; background: #e2e8f0; border-radius: 8px; }
-        .student-info input { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; font-size: 15px; }
-        .question { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px dashed #cbd5e1; }
-        .question-title { font-weight: 600; margin-bottom: 12px; font-size: 16px; color: #1e293b; }
-        .options { display: flex; flex-direction: column; gap: 8px; }
-        .option-label { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1px solid #f1f5f9; transition: 0.2s; }
-        .option-label:hover { background: #f8fafc; }
-        
-        /* Đồ thị, hình vẽ co giãn tự động mượt mà trên smartphone */
-        .quiz-img { display: block; max-width: 100%; height: auto; max-height: 280px; margin: 12px auto; border: 1px solid #cbd5e1; border-radius: 6px; background-color: #fff; padding: 5px; }
-        
-        .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #fff; }
-        .tf-table th, .tf-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; font-size: 15px; }
-        .tf-table th { background: #f1f5f9; color: #334155; }
-        .tf-table td:first-child { text-align: left; width: 60%; }
-        
-        input[type="text"].short-answer { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 15px; margin-top: 8px; }
-        
-        /* Hiệu ứng bôi màu đáp án khi chấm bài */
-        .correct-choice { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; font-weight: bold; }
-        .incorrect-choice { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
-        .feedback-text { font-size: 14px; font-weight: bold; margin-top: 8px; display: none; color: #dc2626; padding: 5px 10px; border-left: 3px solid #dc2626; background: #fef2f2; }
-
-        .result-box { display: none; background: #ecfdf5; border: 2px solid #10b981; border-radius: 8px; padding: 20px; margin-top: 25px; text-align: center; color: #065f46; }
-        .result-box h2 { margin: 0 0 5px 0; font-size: 20px; }
-        .result-box .score { font-size: 42px; font-weight: 900; color: #059669; margin: 5px 0; }
-        
-        button { display: block; width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.2s; margin-top: 20px; }
-        button:hover { background: #1d4ed8; }
-        button:disabled { background: #93c5fd; cursor: not-allowed; }
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --danger-color: #e74c3c;
+            --light-bg: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--light-bg);
+            color: #333;
+            margin: 0;
+            padding: 10px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        .login-box, .timer-box {
+            background: #eef2f3;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        .timer-box {
+            font-weight: bold;
+            color: var(--danger-color);
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+        }
+        .quiz-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+        }
+        .options label {
+            display: block;
+            font-weight: normal;
+            padding: 8px;
+            background: #f9f9f9;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid #eee;
+        }
+        .options label:hover {
+            background: #f1f1f1;
+        }
+        table.tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table.tf-table th, table.tf-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        table.tf-table th:first-child, table.tf-table td:first-child {
+            text-align: left;
+        }
+        button.submit-btn {
+            background-color: var(--success-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button.submit-btn:hover {
+            background-color: #219653;
+        }
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        .feedback {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        .correct-ans { background-color: #d4edda !important; border-color: #28a745 !important; }
+        .wrong-ans { background-color: #f8d7da !important; border-color: #dc3545 !important; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>KIỂM TRA NHANH - TOÁN 12</h1>
-    
-    <form id="quizForm">
-        <div class="student-info">
-            <input type="text" id="studentName" placeholder="Họ và tên học sinh" required>
-            <input type="text" id="studentClass" placeholder="Lớp" required>
+<div class="container" id="main-container">
+    <h1 id="exam-title-heading"></h1>
+
+    <div class="login-box" id="auth-section">
+        <div class="form-group" id="password-group">
+            <label>Mật khẩu đề thi:</label>
+            <input type="password" id="txt-password" placeholder="Nhập mật khẩu đề thi...">
         </div>
-
-        <div class="section-title">PHẦN 1. Câu hỏi nhiều lựa chọn (Mỗi câu đúng 1 điểm)</div>
-        
-        <div class="question">
-            <div class="question-title">Câu 1: Cho hàm số $y=f(x)$ có bảng biến thiên như sau:</div>
-            
-            <img src="THAY_LINK_ANH_CỦA_CÂU_1_VÀO_ĐÂY" class="quiz-img" alt="Hình vẽ Câu 1">
-            
-            <div class="question-title" style="font-weight: normal; margin-top: 10px;">Hàm số đã cho đồng biến trên khoảng nào dưới đây?</div>
-            <div class="options">
-                <label class="option-label" id="label_q1_A"><input type="radio" name="q1" value="A"> A. $(-2;+\infty)$</label>
-                <label class="option-label" id="label_q1_B"><input type="radio" name="q1" value="B"> B. $(-2;3)$</label>
-                <label class="option-label" id="label_q1_C"><input type="radio" name="q1" value="C"> C. $(3;+\infty)$</label>
-                <label class="option-label" id="label_q1_D"><input type="radio" name="q1" value="D"> D. $(-\infty;-2)$</label>
-            </div>
-            <div id="fb_q1" class="feedback-text"></div>
+        <div class="form-group">
+            <label>Họ và tên:</label>
+            <input type="text" id="txt-name" placeholder="Nhập họ và tên học sinh...">
         </div>
-
-        <div class="question">
-            <div class="question-title">Câu 2: Cho hàm số $y=f(x)$ có bảng xét dấu đạo hàm như sau:</div>
-            
-            <img src="THAY_LINK_ANH_CỦA_CÂU_2_VÀO_ĐÂY" class="quiz-img" alt="Hình vẽ Câu 2">
-            
-            <div class="question-title" style="font-weight: normal; margin-top: 10px;">Mệnh đề nào dưới đây đúng?</div>
-            <div class="options">
-                <label class="option-label" id="label_q2_A"><input type="radio" name="q2" value="A"> A. Hàm số đồng biến trên khoảng $(-2;0)$</label>
-                <label class="option-label" id="label_q2_B"><input type="radio" name="q2" value="B"> B. Hàm số đồng biến trên khoảng $(-\infty;0)$</label>
-                <label class="option-label" id="label_q2_C"><input type="radio" name="q2" value="C"> C. Hàm số nghịch biến trên khoảng $(0;2)$</label>
-                <label class="option-label" id="label_q2_D"><input type="radio" name="q2" value="D"> D. Hàm số nghịch biến trên khoảng $(-\infty;-2)$</label>
-            </div>
-            <div id="fb_q2" class="feedback-text"></div>
+        <div class="form-group">
+            <label>Lớp:</label>
+            <input type="text" id="txt-class" placeholder="Nhập lớp...">
         </div>
+        <button class="submit-btn" onclick="startExam()">Bắt đầu làm bài</button>
+    </div>
 
-        <div class="question">
-            <div class="question-title">Câu 3: Cho hàm số $y=x^{3}-2x^{2}+x+1$. Mệnh đề nào dưới đây đúng?</div>
-            <div class="options">
-                <label class="option-label" id="label_q3_A"><input type="radio" name="q3" value="A"> A. Hàm số nghịch biến trên khoảng $(\frac{1}{3};1)$</label>
-                <label class="option-label" id="label_q3_B"><input type="radio" name="q3" value="B"> B. Hàm số nghịch biến trên khoảng $(-\infty;\frac{1}{3})$</label>
-                <label class="option-label" id="label_q3_C"><input type="radio" name="q3" value="C"> C. Hàm số đồng biến trên khoảng $(\frac{1}{3};1)$</label>
-                <label class="option-label" id="label_q3_D"><input type="radio" name="q3" value="D"> D. Hàm số nghịch biến trên khoảng $(1;+\infty)$</label>
-            </div>
-            <div id="fb_q3" class="feedback-text"></div>
-        </div>
-
-        <div class="question">
-            <div class="question-title">Câu 4: Cho hàm $f(x)$ có đạo hàm $f^{\prime}(x)=x(x-2)^{2}$, $\forall x\in\mathbb{R}$. Số điểm cực trị của hàm số đã cho là:</div>
-            <div class="options">
-                <label class="option-label" id="label_q4_A"><input type="radio" name="q4" value="A"> A. 2</label>
-                <label class="option-label" id="label_q4_B"><input type="radio" name="q4" value="B"> B. 1</label>
-                <label class="option-label" id="label_q4_C"><input type="radio" name="q4" value="C"> C. 0</label>
-                <label class="option-label" id="label_q4_D"><input type="radio" name="q4" value="D"> D. 3</label>
-            </div>
-            <div id="fb_q4" class="feedback-text"></div>
-        </div>
-
-        <div class="question">
-            <div class="question-title">Câu 5: Tìm giá trị cực đại $y_{CĐ}$ của hàm số $y=x^{3}-3x+2$.</div>
-            <div class="options">
-                <label class="option-label" id="label_q5_A"><input type="radio" name="q5" value="A"> A. $y_{CĐ}=4$</label>
-                <label class="option-label" id="label_q5_B"><input type="radio" name="q5" value="B"> B. $y_{CĐ}=1$</label>
-                <label class="option-label" id="label_q5_C"><input type="radio" name="q5" value="C"> C. $y_{CĐ}=0$</label>
-                <label class="option-label" id="label_q5_D"><input type="radio" name="q5" value="D"> D. $y_{CĐ}=-1$</label>
-            </div>
-            <div id="fb_q5" class="feedback-text"></div>
-        </div>
-
-        <div class="section-title">PHẦN 2. Câu hỏi đúng sai (Tính điểm lũy tiến 0.1 -> 1.0)</div>
-        
-        <div class="question">
-            <div class="question-title">Câu 6. Cho hàm số $f(x)=\frac{1}{3}x^{3}-2x^{2}+3x+1$:</div>
-            <table class="tf-table">
-                <tr><th>Mệnh đề</th><th>Đúng</th><th>Sai</th></tr>
-                <tr id="row_q6a"><td>a) Hàm số đã cho có đạo hàm là $f^{\prime}(x)=x^{2}-4x+3$.</td><td><input type="radio" name="q6a" value="Đúng"></td><td><input type="radio" name="q6a" value="Sai"></td></tr>
-                <tr id="row_q6b"><td>b) Phương trình $f^{\prime}(x)=0$ có tập nghiệm là $S=\{1;3\}$.</td><td><input type="radio" name="q6b" value="Đúng"></td><td><input type="radio" name="q6b" value="Sai"></td></tr>
-                <tr id="row_q6c"><td>c) Hàm số đã cho nghịch biến trên khoảng $(1; 3)$.</td><td><input type="radio" name="q6c" value="Đúng"></td><td><input type="radio" name="q6c" value="Sai"></td></tr>
-                <tr id="row_q6d"><td>d) Giá trị cực đại của hàm số đã cho bằng 1.</td><td><input type="radio" name="q6d" value="Đúng"></td><td><input type="radio" name="q6d" value="Sai"></td></tr>
-            </table>
-            <div id="fb_q6" class="feedback-text"></div>
-        </div>
-
-        <div class="question">
-            <div class="question-title">Câu 7. Cho hàm số $f(x)=x-\sin 2x$:</div>
-            <table class="tf-table">
-                <tr><th>Mệnh đề</th><th>Đúng</th><th>Sai</th></tr>
-                <tr id="row_q7a"><td>a) $f(0)=0;$ $f(\pi)=3,14$</td><td><input type="radio" name="q7a" value="Đúng"></td><td><input type="radio" name="q7a" value="Sai"></td></tr>
-                <tr id="row_q7b"><td>b) $f^{\prime}(x)=1-2\sin 2x$</td><td><input type="radio" name="q7b" value="Đúng"></td><td><input type="radio" name="q7b" value="Sai"></td></tr>
-                <tr id="row_q7c"><td>c) Phương trình $f^{\prime}(x)=0$ trên đoạn $[0; \pi]$ có các nghiệm là $\frac{\pi}{6}; \frac{5\pi}{6}$</td><td><input type="radio" name="q7c" value="Đúng"></td><td><input type="radio" name="q7c" value="Sai"></td></tr>
-                <tr id="row_q7d"><td>d) Giá trị lớn nhất của hàm số $f(x)$ trên $[0;\pi]$ là $\frac{5\pi}{6}-\frac{\sqrt{3}}{2}$</td><td><input type="radio" name="q7d" value="Đúng"></td><td><input type="radio" name="q7d" value="Sai"></td></tr>
-            </table>
-            <div id="fb_q7" class="feedback-text"></div>
-        </div>
-
-        <div class="section-title">PHẦN 3. Câu hỏi điền đáp án ngắn (Mỗi câu đúng 1 điểm)</div>
-        
-        <div class="question">
-            <div class="question-title">Câu 8: Cho một tấm nhôm hình vuông cạnh 12 cm. Người ta cắt ở bốn góc của tấm nhôm đó bốn hình vuông bằng nhau, mỗi hình vuông có cạnh bằng x cm, rồi gập tấm nhôm lại để được cái hộp không nắp. Tìm x để hộp nhận được có thể tích lớn nhất.</div>
-            
-            <img src="THAY_LINK_ANH_CỦA_CÂU_8_VÀO_ĐÂY" class="quiz-img" alt="Hình vẽ Câu 8">
-            
-            <input type="text" id="q8" class="short-answer" placeholder="Nhập đáp số (chỉ phần số)">
-            <div id="fb_q8" class="feedback-text"></div>
-        </div>
-
-        <div class="question">
-            <div class="question-title">Câu 9: Xí nghiệp A sản xuất độc quyền một loại sản phẩm. Biết rằng hàm tổng chi phí sản xuất là $TC=x^{3}-77x^{2}+1000x+40000$ và hàm doanh thu là $TR=-2x^{2}+1312x,$ với x là số sản phẩm. Lợi nhuận của xí nghiệp A được xác định bằng hàm số $f(x)=TR-TC$, cực đại lợi nhuận của xí nghiệp A khi đó đạt bao nhiêu sản phẩm?</div>
-            <input type="text" id="q9" class="short-answer" placeholder="Nhập đáp số (chỉ phần số)">
-            <div id="fb_q9" class="feedback-text"></div>
-        </div>
-
-        <button type="submit" id="submitBtn">NỘP BÀI KIỂM TRA</button>
-    </form>
-
-    <div id="resultBox" class="result-box">
-        <h2>KẾT QUẢ BÀI LÀM CỦA EM</h2>
-        <div class="score"><span id="totalScore">0</span> / 9</div>
-        <p style="margin: 0; font-size: 14px; font-weight: bold; color: #047857;">Bài làm của em đã được nộp thành công về hệ thống của Thầy Hoàn.</p>
+    <div id="exam-content" style="display:none;">
+        <div class="timer-box" id="timer-display">Thời gian còn lại: Không giới hạn</div>
+        <div id="questions-container"></div>
+        <button class="submit-btn" onclick="submitExam()" id="btn-submit">NỘP BÀI KIỂM TRA</button>
+        <div class="result-box" id="result-box"></div>
     </div>
 </div>
 
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+<form id="google-sheet-form" action="https://docs.google.com/forms/d/e/1FAIpQLSeWd4sU3jzaae6IDfiKHqW4M_VO-YRe2tH4CheygEChOgusZw/formResponse" method="POST" target="hidden_iframe" style="display:none;">
+    <input type="hidden" name="entry.230537619" id="g-exam-name">
+    <input type="hidden" name="entry.1448584961" id="g-name">
+    <input type="hidden" name="entry.2105621461" id="g-class">
+    <input type="hidden" name="entry.962887554" id="g-data">
+</form>
+
 <script>
-    // ================== THẦY CẤU HÌNH ĐƯỜNG LINK FORM CỦA THẦY Ở ĐÂY ==================
-    const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdNz9COwlrYGUPMuPPT_v8Rv90NqsafRv_CcJRB5jHkUh6VXA/formResponse";
-    const ENTRY_NAME = "entry.1153894258";  
-    const ENTRY_CLASS = "entry.1636286811"; 
-    const ENTRY_DATA = "entry.1335355725";  
-    const ENTRY_SCORE = "entry.1079379332"; 
+    const EXAM_NAME = "Đề Kiểm Tra Toán 10,11,12 - Mã đề 158a-lần 2";
+    const EXAM_PASSWORD = "123"; 
+    const EXAM_DURATION_MINUTES = 60; // Số phút làm bài, để trống "" nếu không giới hạn
 
-    // ĐÁP ÁN CHUẨN ĐƯỢC TRÍCH XUẤT TỰ ĐỘNG TỪ FILE PDF
-    const ANSWER_KEY = {
-        q1: "C", q2: "A", q3: "A", q4: "B", q5: "A",
-        q6: { a: "Đúng", b: "Đúng", c: "Đúng", d: "Sai" },
-        q7: { a: "Sai", b: "Sai", c: "Sai", d: "Sai" },
-        q8: "2", q9: "26"
-    };
-
-    // Hàm tính điểm lũy tiến cho Câu hỏi Đúng / Sai
-    function calculateTFScore(correctCount) {
-        if (correctCount === 1) return 0.1;
-        if (correctCount === 2) return 0.25;
-        if (correctCount === 3) return 0.5;
-        if (correctCount === 4) return 1.0;
-        return 0.0;
+    document.getElementById("exam-title-heading").innerText = EXAM_NAME;
+    if (!EXAM_PASSWORD) {
+        document.getElementById("password-group").style.display = "none";
     }
 
-    document.getElementById('quizForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const nameInput = document.getElementById('studentName').value.trim();
-        const classInput = document.getElementById('studentClass').value.trim();
-
-        document.getElementById('submitBtn').innerText = "Đang nộp bài...";
-        document.getElementById('submitBtn').disabled = true;
-
-        let finalScore = 0;
-        let logs = []; // Chuỗi đóng gói kết quả phân tách bằng dấu gạch đứng |
-
-        // 1. Chấm PHẦN 1 (ABCD)
-        for (let i = 1; i <= 5; i++) {
-            const studentAns = document.querySelector(`input[name="q${i}"]:checked`)?.value || 'Trống';
-            const correctAns = ANSWER_KEY[`q${i}`];
-            
-            let status = "";
-            if (studentAns === correctAns) {
-                finalScore += 1;
-                status = "ĐÚNG";
-                document.getElementById(`label_q${i}_${correctAns}`).classList.add('correct-choice');
-            } else {
-                status = `SAI (ĐÁ: ${correctAns})`;
-                document.getElementById(`label_q${i}_${correctAns}`).classList.add('correct-choice');
-                if(studentAns !== 'Trống') document.getElementById(`label_q${i}_${studentAns}`).classList.add('incorrect-choice');
-                
-                document.getElementById(`fb_q${i}`).innerText = `Đáp án đúng: ${correctAns}`;
-                document.getElementById(`fb_q${i}`).style.display = 'block';
+    // Dữ liệu đề thi chuẩn hóa từ nguồn
+    const quizData = {
+        part1: [
+            { id: 1, q: "Trong không gian tọa độ Oxyz, cho ba điểm A(0;2;-1), B(-5;4;2), C(1;0;5). Tọa độ trọng tâm G của tam giác ABC là", options: ["(-2;2;2)", "(-1;1;1)", "(-6;6;6)", "(-3;3;3)"], correct: 0 },
+            { id: 2, q: "Cho hàm số $y=f(x)$ liên tục trên $\\mathbb{R}$, có đạo hàm $f'(x)=(x+1)(x-1)^2(x-2)^3$ với mọi $x\\in\\mathbb{R}$. Số điểm cực trị của hàm số $y=f(x)$ là", options: ["2", "0", "3", "1"], correct: 0 },
+            { id: 3, q: "Tiệm cận ngang của đồ thị hàm số $y=\\frac{4x+1}{x-1}$ là", options: ["$y=\\frac{1}{4}$", "$y=-1$", "$y=4$", "$y=1$"], correct: 2 },
+            { id: 4, q: "Cho hàm số $y=f(x)$ có bảng biến thiên: <br> Hàm số đã cho nghịch biến trên khoảng nào dưới đây?", img: "", options: ["$(1;+\\infty)$", "$(-1;0)$", "$(-\\infty;0)$", "$(0;1)$"], correct: 3 },
+            { id: 5, q: "Trong không gian với hệ tọa độ Oxyz, cho điểm $A(2;2;1)$. Tính độ dài đoạn thẳng OA.", options: ["$OA=5$", "$OA=3$", "$OA=\\sqrt{5}$", "$OA=9$"], correct: 1 },
+            { id: 6, q: "Trong không gian với hệ tọa độ Oxyz, hình chiếu vuông góc của điểm M(2;1;-1) trên trục Oz có tọa độ là", options: ["(2;0;0)", "(0;0;-1)", "(0;1;0)", "(2;1;0)"], correct: 1 },
+            { id: 7, q: "Đường cong trong hình là đồ thị của hàm số nào dưới đây?", options: ["$y=\\frac{x^2+3x+1}{x+3}$", "$y=\\frac{-2x+1}{2x+2}$", "$y=\\frac{x-1}{x+1}$", "$y=x^3-3x^2$"], correct: 2 },
+            { id: 8, q: "Cho tứ diện ABCD. Mệnh đề nào sau đây đúng?", options: ["$\\vec{BC}+\\vec{AB}=\\vec{AC}$", "$\\vec{AB}+\\vec{BD}=\\vec{DA}$", "$\\vec{AB}-\\vec{AD}=\\vec{BD}$", "$\\vec{AC}-\\vec{CB}=\\vec{AB}$"], correct: 0 },
+            { id: 9, q: "Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ. Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho là", options: ["1", "2", "3", "4"], correct: 1 },
+            { id: 10, q: "Trong không gian với hệ tọa độ Oxyz, cho hai điểm $A(2;0;1)$, $B(0;5;-1)$. Tích vô hướng của hai vectơ $\\vec{OA}$ và $\\vec{OB}$ bằng", options: ["2", "-2", "1", "-1"], correct: 3 },
+            { id: 11, q: "Giá trị lớn nhất của hàm số $f(x)=x^3-3x+2$ trên đoạn $[-3;3]$ bằng", options: ["4", "-16", "20", "0"], correct: 2 },
+            { id: 12, q: "Cho hàm số $f(x)$ liên tục trên đoạn $[-2;3]$ có đồ thị. Gọi m, M lần lượt là giá trị nhỏ nhất và lớn nhất của hàm số trên đoạn $[-2;3]$. Giá trị của m + M bằng:", options: ["7", "1", "3", "5"], correct: 1 }
+        ],
+        part2: [
+            {
+                id: 18,
+                title: "Cho hình lập phương ABCD.A'B'C'D' có độ dài cạnh bằng 3 cm.",
+                statements: [
+                    { text: "Góc giữa hai vectơ $\\vec{AC}$ và $\\vec{D'C'}$ bằng $60^\\circ$", correct: false },
+                    { text: "$\\vec{AB}=\\vec{D'C'}$", correct: true },
+                    { text: "$\\vec{AB}+\\vec{AD}+\\vec{AA'}=\\vec{AC'}$", correct: true },
+                    { text: "$|\\vec{AC}|=3\\sqrt{2}\\text{ cm}$", correct: true }
+                ]
+            },
+            {
+                id: 19,
+                title: "Trong không gian Oxyz, cho hình hộp chữ nhật ABCD.A'B'C'D' biết A trùng O, $B(2;0;0)$, $D(0;3;0)$, $A'(0;0;4)$.",
+                statements: [
+                    { text: "Tọa độ của véc-tơ $\\vec{AC'}$ là (2;3;4).", correct: true },
+                    { text: "Tâm của hình hộp chữ nhật có tọa độ là (0;0;0).", correct: false },
+                    { text: "Tích vô hướng $\\vec{AC'}\\cdot\\vec{CD'}$ bằng 16.", correct: false },
+                    { text: "Chu vi của tam giác $AB'D'$ lớn hơn 13,5.", correct: false }
+                ]
+            },
+            {
+                id: 20,
+                title: "Trong không gian Oxyz, cho ba điểm $A(4;2;1)$, $B(2;-2;3)$, $C(-1;3;-2)$.",
+                statements: [
+                    { text: "$|\\vec{AB}|=3$", correct: false },
+                    { text: "Tứ giác ABCD là hình bình hành thì $D(1;4;-4)$", correct: false },
+                    { text: "Tọa độ trung điểm đoạn thẳng AB là $(3;0;2)$.", correct: true },
+                    { text: "$\\vec{OA}=(4;2;1)$", correct: true }
+                ]
+            },
+            {
+                id: 21,
+                title: "Cho hàm số $y=\\frac{3x+2}{x+2}$ có đồ thị là (C).",
+                statements: [
+                    { text: "Đồ thị (C) đi qua điểm $A(0;2)$.", correct: false },
+                    { text: "Hàm số luôn đồng biến trên $\\mathbb{R}$.", correct: false },
+                    { text: "Hàm số không có cực trị.", correct: true },
+                    { text: "Điểm $I(-2;3)$ là giao điểm của các đường tiệm cận của đồ thị (C).", correct: true }
+                ]
+            },
+            {
+                id: 22,
+                title: "Cho hàm số $y=\\frac{1-x^2}{x}$.",
+                statements: [
+                    { text: "$y'=\\frac{x^2-1}{x^2}$", correct: false },
+                    { text: "Đồ thị hàm số có tiệm cận đứng là đường thẳng $x=0$.", correct: true },
+                    { text: "Tiệm cận xiên của đồ thị hàm số là $y=-x$.", correct: true },
+                    { text: "Hàm số đồng biến trên các khoảng $(-\\infty;0)$ và $(0;+\\infty)$.", correct: false }
+                ]
             }
-            logs.push(`Câu ${i}: ${studentAns} [${status}]`);
+        ],
+        part3: [
+            { id: 23, q: "Trong không gian Oxyz, cho $A(1;2;-3)$, $B(3;0;2)$ và $\\vec{c}=(-1;2;1)$. Tìm tọa độ $\\vec{u}=\\vec{AB}+3\\vec{c}$ và tính độ dài $|\\vec{u}|$ (làm tròn đến hàng phần mười).", ans: "8,3", placeholder: "7.5" },
+            { id: 24, q: "Cho hàm số $y=\\frac{x^2+1}{x}$ có hai điểm cực trị $x_1, x_2$. Tính $T=x_1^2x_2^2-12$.", ans: "0", placeholder: "4" },
+            { id: 25, q: "Trong không gian Oxyz, cho $M(3;3;-2)$ và $N$ đối xứng với $M$ qua trục Oy. Độ dài đoạn thẳng $MN$ bằng bao nhiêu? (làm tròn đến hàng phần mười).", ans: "7,2", placeholder: "5.4" },
+            { id: 26, q: "Trong không gian Oxyz, cho $A(3;4;2)$, $B(5;6;2)$, $C(4;7;-1)$ và điểm $D$ thỏa mãn $\\vec{AD}=2\\vec{AB}-3\\vec{AC}$. Biết $D(x_D;y_D;z_D)$, tính $S=x_D+y_D+z_D$.", ans: "-21", placeholder: "10" },
+            { id: 27, q: "Dây đèn LED nối từ $M$ (cách tường 2 2.5m, sàn 1.5m) đến $N$ (cách tường 1 1.2m, sàn 2.4m). Tính chiều dài sợi dây (làm tròn đến hàng phần mười).", ans: "2,9", placeholder: "4.1" },
+            { id: 28, q: "Cho hàm số bậc ba $y=ax^3+bx^2+cx+d$ có đồ thị cho trước. Trong các hệ số $a, b, c, d$, có bao nhiêu hệ số dương?", ans: "2", placeholder: "3" },
+            { id: 29, q: "Công ty sản xuất 8000 quả bóng tennis. Mỗi máy sản xuất 30 quả/giờ, chi phí thiết lập 200 nghìn/máy, giám sát 192 nghìn/giờ. Số máy móc nên sử dụng để chi phí thấp nhất?", ans: "16", placeholder: "10" },
+            { id: 30, q: "Xây đường ống dẫn từ bờ biển $A$ đến đảo $B$ ($BC=6$ km, $AC=9$ km). Giá xây trên bờ 30 triệu/km, dưới nước 50 triệu/km. Chi phí thấp nhất là bao nhiêu triệu đồng?", ans: "510", placeholder: "420" },
+            { id: 31, q: "Cứu trợ miền Trung: Flycam A tại $(3;2;4)$, Flycam B tại $(-9;14;12)$. Xe thu phát trên Quốc lộ 1A tìm vị trí $M(a;b;c)$ sao cho tổng khoảng cách ngắn nhất. Tính $a+b+c$.", ans: "5", placeholder: "8" }
+        ]
+    };
+
+    // Âm thanh và rung
+    function playFeedbackSound() {
+        try {
+            if (window.navigator && window.navigator.vibrate) {
+                window.navigator.vibrate(100);
+            }
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 600;
+            gain.gain.setValueAtTime(0.1, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.15);
+        } catch(e) {}
+    }
+
+    // Chống gian lận: Kiểm tra số lần thi bằng localStorage
+    const EXAM_KEY = "submitted_" + EXAM_NAME.replace(/\s+/g, '_');
+    if (localStorage.getItem(EXAM_KEY) === "true") {
+        document.body.innerHTML = "<h2 style='text-align:center; margin-top:50px; color:red;'>Bạn đã hoàn thành bài thi này rồi! Mỗi thiết bị chỉ được thi đúng 1 lần.</h2>";
+    }
+
+    // Chống chuyển tab
+    document.addEventListener("visibilitychange", function() {
+        if (document.hidden && document.getElementById("exam-content").style.display === "block") {
+            alert("Cảnh báo: Bạn vừa rời khỏi màn hình làm bài! Bài thi sẽ tự động nộp.");
+            submitExam();
+        }
+    });
+
+    function startExam() {
+        if (EXAM_PASSWORD && document.getElementById("txt-password").value !== EXAM_PASSWORD) {
+            alert("Mật khẩu không đúng!");
+            return;
+        }
+        const name = document.getElementById("txt-name").value.trim();
+        const className = document.getElementById("txt-class").value.trim();
+        if (!name || !className) {
+            alert("Vui lòng nhập đầy đủ Họ tên và Lớp!");
+            return;
         }
 
-        // 2. Chấm PHẦN 2 (Đúng / Sai)
-        // --- Câu 6 ---
-        let q6Correct = 0;
-        ['a', 'b', 'c', 'd'].forEach(k => {
-            const ans = document.querySelector(`input[name="q6${k}"]:checked`)?.value || 'Trống';
-            const correctAns = ANSWER_KEY.q6[k];
-            let status = (ans === correctAns) ? "ĐÚNG" : `SAI (ĐÁ: ${correctAns})`;
-            if (ans === correctAns) { q6Correct++; }
-            logs.push(`Câu 6${k}: ${ans} [${status}]`);
-        });
-        finalScore += calculateTFScore(q6Correct);
-        
-        // Hiện màu sắc trực quan cho bảng câu 6
-        ['a', 'b', 'c', 'd'].forEach(k => {
-            const ans = document.querySelector(`input[name="q6${k}"]:checked`)?.value || 'Trống';
-            const correctAns = ANSWER_KEY.q6[k];
-            const row = document.getElementById(`row_q6${k}`);
-            if (ans === correctAns) row.classList.add('correct-choice');
-            else if (ans !== 'Trống') row.classList.add('incorrect-choice');
-        });
-        document.getElementById('fb_q6').innerText = `Gợi ý Câu 6: a-Đúng, b-Đúng, c-Đúng, d-Sai (Giá trị cực đại bằng 7/3).`;
-        document.getElementById('fb_q6').style.display = 'block';
+        document.getElementById("auth-section").style.display = "none";
+        document.getElementById("exam-content").style.display = "block";
+        renderQuestions();
+        if (EXAM_DURATION_MINUTES) {
+            startTimer(EXAM_DURATION_MINUTES * 60);
+        }
+    }
 
-        // --- Câu 7 ---
-        let q7Correct = 0;
-        ['a', 'b', 'c', 'd'].forEach(k => {
-            const ans = document.querySelector(`input[name="q7${k}"]:checked`)?.value || 'Trống';
-            const correctAns = ANSWER_KEY.q7[k];
-            let status = (ans === correctAns) ? "ĐÚNG" : `SAI (ĐÁ: ${correctAns})`;
-            if (ans === correctAns) { q7Correct++; }
-            logs.push(`Câu 7${k}: ${ans} [${status}]`);
-        });
-        finalScore += calculateTFScore(q7Correct);
-        
-        // Hiện màu sắc trực quan cho bảng câu 7
-        ['a', 'b', 'c', 'd'].forEach(k => {
-            const ans = document.querySelector(`input[name="q7${k}"]:checked`)?.value || 'Trống';
-            const correctAns = ANSWER_KEY.q7[k];
-            const row = document.getElementById(`row_q7${k}`);
-            if (ans === correctAns) row.classList.add('correct-choice');
-            else if (ans !== 'Trống') row.classList.add('incorrect-choice');
-        });
-        document.getElementById('fb_q7').innerText = `Gợi ý Câu 7: Cả 4 ý a, b, c, d đều SAI.`;
-        document.getElementById('fb_q7').style.display = 'block';
+    function renderQuestions() {
+        let html = "";
 
-        // 3. Chấm PHẦN 3 (Đáp án ngắn)
-        ['q8', 'q9'].forEach((q, idx) => {
-            const cNum = idx + 8;
-            const ans = document.getElementById(q).value.trim();
-            const correctAns = ANSWER_KEY[q];
-            let status = "";
-            
-            if (ans === correctAns) {
-                finalScore += 1;
-                status = "ĐÚNG";
-                document.getElementById(q).style.backgroundColor = "#d1fae5";
-                document.getElementById(q).style.borderColor = "#10b981";
-            } else {
-                status = `SAI (ĐÁ: ${correctAns})`;
-                document.getElementById(q).style.backgroundColor = "#fee2e2";
-                document.getElementById(q).style.borderColor = "#ef4444";
-                document.getElementById(`fb_${q}`).innerText = `Đáp án đúng: ${correctAns}`;
-                document.getElementById(`fb_${q}`).style.display = 'block';
+        // Phần I
+        html += "<h3>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn</h3>";
+        quizData.part1.forEach((item, idx) => {
+            html += `<div class="question" id="q1-${idx}">
+                <b>Câu ${item.id}.</b> ${item.q}
+                ${item.img ? `<img src="${item.img}" class="quiz-img">` : ""}
+                <div class="options" style="margin-top:10px;">`;
+            item.options.forEach((opt, oIdx) => {
+                let optChar = String.fromCharCode(65 + oIdx);
+                html += `<label onclick="playFeedbackSound()"><input type="radio" name="p1_${idx}" value="${oIdx}"> <b>${optChar}.</b> ${opt}</label>`;
+            });
+            html += `</div><div class="feedback" id="fb1_${idx}"></div></div>`;
+        });
+
+        // Phần II
+        html += "<h3>PHẦN II. Trắc nghiệm Đúng/Sai</h3>";
+        quizData.part2.forEach((item, idx) => {
+            html += `<div class="question" id="q2-${idx}">
+                <b>Câu ${item.id}.</b> ${item.title}
+                <table class="tf-table">
+                    <tr><th>Mệnh đề</th><th>Đúng</th><th>Sai</th></tr>`;
+            item.statements.forEach((st, sIdx) => {
+                html += `<tr>
+                    <td>${st.text}</td>
+                    <td><input type="radio" name="p2_${idx}_${sIdx}" value="true" onclick="playFeedbackSound()"></td>
+                    <td><input type="radio" name="p2_${idx}_${sIdx}" value="false" onclick="playFeedbackSound()"></td>
+                </tr>`;
+            });
+            html += `</table><div class="feedback" id="fb2_${idx}"></div></div>`;
+        });
+
+        // Phần III
+        html += "<h3>PHẦN III. Trắc nghiệm trả lời ngắn</h3>";
+        quizData.part3.forEach((item, idx) => {
+            html += `<div class="question" id="q3-${idx}">
+                <b>Câu ${item.id}.</b> ${item.q}
+                <div style="margin-top:10px;">
+                    <input type="text" id="p3_${idx}" placeholder="Ví dụ: ${item.placeholder}" oninput="playFeedbackSound()" style="max-width:200px;">
+                </div>
+                <div class="feedback" id="fb3_${idx}"></div>
+            </div>`;
+        });
+
+        document.getElementById("questions-container").innerHTML = html;
+        if (window.MathJax) MathJax.typeset();
+    }
+
+    let timerInterval;
+    function startTimer(duration) {
+        let timer = duration, minutes, seconds;
+        const display = document.getElementById("timer-display");
+        timerInterval = setInterval(function () {
+            minutes = parseInt(timer / 60, 10);
+            seconds = parseInt(timer % 60, 10);
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+            display.textContent = "Thời gian còn lại: " + minutes + ":" + seconds;
+            if (--timer < 0) {
+                clearInterval(timerInterval);
+                alert("Đã hết thời gian làm bài!");
+                submitExam();
             }
-            logs.push(`Câu ${cNum}: ${ans || 'Trống'} [${status}]`);
+        }, 1000);
+    }
+
+    function submitExam() {
+        if (timerInterval) clearInterval(timerInterval);
+        localStorage.setItem(EXAM_KEY, "true");
+        document.getElementById("btn-submit").style.display = "none";
+
+        let totalScore = 0;
+        let dataLog = [];
+
+        // Chấm Phần I (12 câu, mỗi câu 1 điểm)
+        quizData.part1.forEach((item, idx) => {
+            let radios = document.getElementsByName(`p1_${idx}`);
+            let selected = -1;
+            for (let r of radios) { if (r.checked) selected = parseInt(r.value); }
+            let charMap = ['A', 'B', 'C', 'D'];
+            let selChar = selected !== -1 ? charMap[selected] : "Trống";
+            let corrChar = charMap[item.correct];
+
+            let fb = document.getElementById(`fb1_${idx}`);
+            if (selected === item.correct) {
+                totalScore += 1.0;
+                dataLog.push(`${item.id}-${selChar} [ĐÚNG]`);
+                document.getElementById(`q1-${idx}`).classList.add("correct-ans");
+            } else {
+                dataLog.push(`${item.id}-${selChar} [SAI-ĐÁ:${corrChar}]`);
+                document.getElementById(`q1-${idx}`).classList.add("wrong-ans");
+                fb.style.color = "red";
+                fb.innerText = `Đáp án đúng: ${corrChar}`;
+            }
         });
 
-        // Làm tròn điểm số cuối cùng đến 2 số thập phân
-        finalScore = Math.round(finalScore * 100) / 100;
-
-        // Đóng gói dữ liệu
-        const formData = new FormData();
-        formData.append(ENTRY_NAME, nameInput);
-        formData.append(ENTRY_CLASS, classInput);
-        formData.append(ENTRY_DATA, logs.join(" | ")); 
-        formData.append(ENTRY_SCORE, finalScore);
-
-        // HIỂN THỊ KẾT QUẢ CHO HỌC SINH NGAY LẬP TỨC (TRÁNH BỊ ĐƠ GIAO DIỆN)
-        document.getElementById('totalScore').innerText = finalScore;
-        document.getElementById('resultBox').style.display = "block";
-        document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
-        document.getElementById('submitBtn').innerText = "BÀI LÀM ĐÃ ĐƯỢC GỬI THÀNH CÔNG";
-
-        // TIẾN HÀNH ĐẨY NGẦM DỮ LIỆU VỀ GOOGLE FORM SAU ĐÓ
-        fetch(FORM_URL, {
-            method: "POST",
-            mode: "no-cors",
-            body: formData
-        })
-        .then(() => {
-            console.log("Dữ liệu đã đổ thành công về Google Sheets của thầy Hoàn!");
-        })
-        .catch(err => {
-            console.error("Lỗi gửi dữ liệu âm thầm: ", err);
+        // Chấm Phần II (5 câu, mỗi câu 4 ý, lũy tiến điểm)
+        const scoreTable = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+        quizData.part2.forEach((item, idx) => {
+            let correctCount = 0;
+            let detailStr = [];
+            item.statements.forEach((st, sIdx) => {
+                let radios = document.getElementsByName(`p2_${idx}_${sIdx}`);
+                let val = null;
+                for (let r of radios) { if (r.checked) val = (r.value === "true"); }
+                if (val === st.correct) correctCount++;
+                detailStr.push(`${sIdx+1}:${val === st.correct ? 'Đ' : 'S'}`);
+            });
+            let pScore = scoreTable[correctCount];
+            totalScore += pScore;
+            let fb = document.getElementById(`fb2_${idx}`);
+            if (correctCount === 4) {
+                document.getElementById(`q2-${idx}`).classList.add("correct-ans");
+                dataLog.push(`C${item.id}-4ý [ĐÚNG]`);
+            } else {
+                document.getElementById(`q2-${idx}`).classList.add("wrong-ans");
+                dataLog.push(`C${item.id}-Đúng ${correctCount}/4 ý [SAI]`);
+                fb.style.color = "red";
+                fb.innerText = `Số ý đúng: ${correctCount}/4 (Điểm đạt: ${pScore})`;
+            }
         });
-    });
+
+        // Chấm Phần III (9 câu, mỗi câu 1 điểm)
+        quizData.part3.forEach((item, idx) => {
+            let val = document.getElementById(`p3_${idx}`).value.trim().replace(/\s+/g, '').replace('.', ',');
+            let targetAns = item.ans.replace(/\s+/g, '');
+            let fb = document.getElementById(`fb3_${idx}`);
+            if (val === targetAns || val === targetAns.replace(',', '.')) {
+                totalScore += 1.0;
+                dataLog.push(`${item.id}-${val} [ĐÚNG]`);
+                document.getElementById(`q3-${idx}`).classList.add("correct-ans");
+            } else {
+                dataLog.push(`${item.id}-${val || 'Trống'} [SAI-ĐÁ:${item.ans}]`);
+                document.getElementById(`q3-${idx}`).classList.add("wrong-ans");
+                fb.style.color = "red";
+                fb.innerText = `Đáp án đúng: ${item.ans}`;
+            }
+        });
+
+        let finalScoreRounded = Math.round(totalScore * 100) / 100;
+        dataLog.push(`${finalScoreRounded}`);
+
+        // Hiển thị kết quả tại chỗ
+        let maxScore = quizData.part1.length + quizData.part2.length + quizData.part3.length;
+        let resBox = document.getElementById("result-box");
+        resBox.style.display = "block";
+        resBox.innerText = `Kết quả của em: ${finalScoreRounded}/${maxScore}`;
+
+        // Gửi ngầm qua Google Form
+        document.getElementById("g-exam-name").value = EXAM_NAME;
+        document.getElementById("g-name").value = document.getElementById("txt-name").value;
+        document.getElementById("g-class").value = document.getElementById("txt-class").value;
+        document.getElementById("g-data").value = dataLog.join(" | ");
+        document.getElementById("google-sheet-form").submit();
+    }
 </script>
+
 </body>
 </html>
